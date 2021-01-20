@@ -24,12 +24,12 @@ E sua estrutura em código seria:
 ```tsx
 export const Button = ({
   children = "Label",
+  onClick = () => void,
   ...rest
 }) => {
   return (
-    <Container {...rest}>
+    <Container onClick={onClick} {...rest}>
       {children}
-      {rest.icon && <img src={rest.icon} />}
     </Container>
   )
 }
@@ -176,13 +176,16 @@ Ao definir as propriedades, no componente, em ```IButtonProps``` através do [Ty
 // interface do Typescript) com a propriedade 'children' definida como uma 'string'
 export interface IButtonProps {
   children: string
+  onClick: () => void
 }
 
 export const Button: React.FC<IButtonProps> = ({
   children,
+  onClick,
+  ...rest,
 }): JSX.Element => {
   return (
-    <Container>
+    <Container onClick={onClick} {...rest}>
       {children}
     </Container>
   )
@@ -203,6 +206,7 @@ const Template: Story<IButtonProps> = args => <Button {...args} />
 export const Default = Template.bind({})
 Default.args = {
   children: 'Entrar', // Aqui poderá ser qualquer valor no lugar de 'Entrar', o componente será criado apenas para documentação
+  onClick: () => alert('Botão entrar') // Aqui você pode utilizar qualquer função, o componente será criado apenas para documentação
 }
 ```
 
@@ -214,16 +218,19 @@ E para criar uma variante desse componente, na documentação do [Storybook](htt
 export const Default = Template.bind({})
 Default.args = {
   children: 'Padrão',
+  onClick: () => alert('Botão padrão')
 }
 
 export const Variante1 = Template.bind({})
 Variante2.args = {
   children: 'Variante 1',
+  onClick: () => alert('Botão Variante 1')
 }
 
 export const Variante2 = Template.bind({})
 Variante2.args = {
   children: 'Variante 2',
+  onClick: () => alert('Botão Variante 2')
 }
 
 [...]
