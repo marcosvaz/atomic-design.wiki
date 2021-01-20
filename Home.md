@@ -173,7 +173,8 @@ Ao definir as propriedades, no componente, em ```IButtonProps``` através do [Ty
 ```tsx
 [...]
 
-// interface do Typescript) com a propriedade 'children' definida como uma 'string'
+// interface do Typescript com a propriedade 'children' definida como uma 'string'
+// e com a propriedade 'onClick' definida como uma função sem retorno "() => void"
 export interface IButtonProps {
   children: string
   onClick: () => void
